@@ -1498,6 +1498,15 @@ events:
     lat: 47.7975
     lon: 1.0677
     update: "2026-11-25"
+  - date: "2026-12-15T18:30:00"
+    title: "Débat « Quelle démocratie au 21e siècle à la lumière des principes franco-américains ? »"
+    type: conférence
+    description: "Débat organisé par la Fondation St Omer - Valeurs Transatlantiques (présidée par notre collègue M. de Lencquesaing) et Confrontations Europe, sur les principes franco-américains à l'origine de l'indépendance. Suivi possible en visioconférence (à préciser à l'inscription). Les membres sont invités à signaler aussi leur venue à la Société."
+    location: "Maison de l'Europe de Paris, 77 avenue de Versailles, 75016 Paris"
+    link: "https://docs.google.com/forms/d/e/1FAIpQLSf1A6CIXDQet3ZRkcxd4UCbxlj9uOukcMmonrh9hsMbmipKLQ/viewform"
+    lat: 48.8462
+    lon: 2.2736
+    update: "2026-12-08"
   - date: "2026-12-17T18:00:00/2026-12-17T20:00:00"
     title: "Présentation d'archives et conférence « L'enseignement et la formation maritime (XIXe – début XXe siècle) »"
     type: 400ans-marine-nationale
