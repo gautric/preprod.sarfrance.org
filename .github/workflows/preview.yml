@@ -29,7 +29,7 @@ defaults:
     shell: bash
 
 env:
-  HUGO_VERSION: 0.170.1
+  HUGO_VERSION: 0.171.2
 
 jobs:
   build-preview:
