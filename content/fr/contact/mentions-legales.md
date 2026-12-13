@@ -46,6 +46,10 @@ Pour toute question technique relative au site (erreur d'affichage, lien cassé,
 
 Conformément au Règlement Général sur la Protection des Données (RGPD – Règlement UE 2016/679), SAR France s'engage à protéger les données personnelles de ses membres, donateurs et visiteurs de son site internet.
 
+De manière générale, les personnes visitant le site internet de SAR France ne sont pas tenues de communiquer leurs données personnelles.
+
 Les données personnelles collectées (nom, prénom, adresse email, adresse postale) le sont uniquement dans le cadre de la gestion des adhésions, des cotisations, de la communication avec les membres et du traitement des demandes de contact. Elles ne sont en aucun cas cédées à des tiers.
+
+Nous pouvons collecter de manière automatique certaines informations vous concernant lors d'une simple navigation sur notre site Internet, notamment des informations concernant l'utilisation de notre site, comme les zones que vous visitez et les services auxquels vous accédez, votre adresse IP, le type de votre navigateur, ou vos temps d'accès. De telles informations sont utilisées exclusivement à des fins de statistiques internes, de manière à améliorer la qualité des services proposés.
 
 Conformément à la loi, vous disposez d'un droit d'accès, de rectification, de suppression et de portabilité de vos données personnelles. Pour exercer ces droits, ainsi que pour obtenir une copie de notre Politique de Protection des Données à Caractère Personnel, vous pouvez adresser votre demande par courrier électronique à [{{< contact "email" >}}](mailto:{{< contact "email" >}}) ou par courrier postal au siège de l'association.

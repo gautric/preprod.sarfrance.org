@@ -9,9 +9,6 @@ SAR France publishes an annual journal, "L'Alliance Franco-Américaine", produce
 
 To receive the journal, you may [join the Society](/en/contact/nous-rejoindre/).
 
-## Centennial Booklet
-In 2026, on the occasion of the centenary of its founding, SAR France published the "Livret du Centenaire" (Centennial Booklet), a work of about one hundred pages including a recap of our Society's history, testimonials from our American members, portraits of the French figures who left their mark on American Independence, and a previously unpublished report on 250 years of military cooperation between France and the United States.
-This book is available for purchase from our [secretariat](/en/contact/#secretariat).
 ## Books
 
 The works listed below are projects undertaken by the Society or its members. They are available for purchase from our [secretariat](/en/contact/#secretariat).

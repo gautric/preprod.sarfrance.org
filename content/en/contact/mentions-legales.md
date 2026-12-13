@@ -43,6 +43,10 @@ For any technical questions regarding the website (display errors, broken links,
 
 In accordance with the General Data Protection Regulation (GDPR – EU Regulation 2016/679), SAR France is committed to protecting the personal data of its members, donors, and website visitors.
 
+In general, people visiting the SAR France website are not required to provide their personal data.
+
 Personal data collected (name, first name, email address, postal address) is used solely for managing memberships, dues, communication with members, and processing contact requests. It is never shared with third parties.
+
+We may automatically collect certain information about you when you simply browse our website, in particular information about how you use our site, such as the areas you visit and the services you access, your IP address, your browser type, or your access times. Such information is used exclusively for internal statistics, in order to improve the quality of the services offered.
 
 In accordance with the law, you have the right to access, rectify, delete, and transfer your personal data. To exercise these rights, or to obtain a copy of our Personal Data Protection Policy, you may send your request by email to [{{< contact "email" >}}](mailto:{{< contact "email" >}}) or by postal mail to the association's headquarters.
