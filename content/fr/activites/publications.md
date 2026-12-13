@@ -12,6 +12,9 @@ SAR France édite une revue annuelle, « L'Alliance Franco-Américaine », réal
 
 Pour recevoir la revue, vous pouvez [rejoindre la Société](/contact/nous-rejoindre/).
 
+## Livret du Centenaire
+En 2026, à l'occasion du centenaire de sa création, SAR France a édité le « Livret du Centenaire », un ouvrage d'une centaine de pages comprenant un rappel de l'histoire de notre Société, des témoignages de nos membres américains, les portraits des figures françaises qui ont marqué l'Indépendance américaine et un dossier inédit sur 250 ans de coopération militaire entre la France et les États-Unis.
+Cet ouvrage est disponible à la vente auprès de notre [secrétariat](/contact/#secretariat).
 ## Ouvrages
 
 Les ouvrages ci-dessous sont des projets réalisés à l'initiative de la Société ou de ses membres. Ils sont disponibles à la vente auprès de notre [secrétariat](/contact/#secretariat).
