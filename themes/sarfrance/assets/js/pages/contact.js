@@ -3,8 +3,8 @@
     'use strict';
 
     function init() {
-        initMaps();
         initForm();
+        initMaps();
     }
 
     /* ─── Leaflet Maps ──────────────────────────────────────────────────────── */
@@ -38,13 +38,14 @@
 
     /* ─── Contact Form ──────────────────────────────────────────────────────── */
     function initForm() {
-        var form = document.getElementById('contact-form');
+        var form = document.querySelector('form.contact-form');
         if (!form) return;
 
         var feedback = document.getElementById('form-feedback');
         var submit = document.getElementById('form-submit');
         var pageContent = document.querySelector('.page-content');
         var apiUrl = pageContent ? pageContent.dataset.contactApi : '';
+        if (!apiUrl || !submit || !feedback) return;
 
         // Determine home URL based on language (detect /en/ prefix)
         var isEnglish = SAR.isEnglish();
@@ -66,8 +67,6 @@
                 language: isEnglish ? 'en' : 'fr'
             });
         }
-        renderTurnstile();
-
         function showError(msg) {
             feedback.classList.add('feedback-error');
             feedback.textContent = msg;
@@ -139,6 +138,10 @@
                 'cf-turnstile-response': turnstileToken
             });
         });
+
+        // Reveal the form only once native submission is intercepted.
+        form.hidden = false;
+        renderTurnstile();
 
         function setSubmitting(isSubmitting) {
             submit.disabled = isSubmitting;

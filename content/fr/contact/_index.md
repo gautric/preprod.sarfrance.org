@@ -54,7 +54,9 @@ SAR France est affiliée à la National Society Sons of the American Revolution 
 
 ## Formulaire de contact {#formulaire-de-contact}
 
-<form class="contact-form" id="contact-form" novalidate>
+Si le formulaire n’est pas disponible, vous pouvez écrire au secrétariat : [{{< contact >}}](mailto:{{< contact >}}).
+
+<form class="contact-form" id="contact-form" method="post" hidden novalidate>
   <div class="form-row">
     <div class="form-group">
       <label for="nom">Nom <span class="required" aria-hidden="true">*</span></label>

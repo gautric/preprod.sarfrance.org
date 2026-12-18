@@ -54,7 +54,9 @@ SAR France is affiliated with the National Society Sons of the American Revoluti
 
 ## Contact Form {#contact-form}
 
-<form class="contact-form" id="contact-form" novalidate>
+If the form is unavailable, please email the Secretariat at [{{< contact >}}](mailto:{{< contact >}}).
+
+<form class="contact-form" method="post" hidden novalidate>
   <div class="form-row">
     <div class="form-group">
       <label for="nom">Last Name <span class="required" aria-hidden="true">*</span></label>
