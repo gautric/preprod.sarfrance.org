@@ -1,7 +1,7 @@
 # Fields use schema.org/Book naming convention.
 # See https://schema.org/Book for reference.
 
-revision: '2025-12-31'
+revision: '2026-12-18'
 books:
 - author: AGAY Frédéric d'
   name: Off. des Vaisseaux et Galères ( Prov) 1637-1831 T2
@@ -5724,6 +5724,20 @@ books:
   source: ''
   status: valid
   description: ''
+- author: THIBAUT de MÉNONVILLE Didier
+  name: Rochambeau et la Révolution américaine
+  publisher: L'Harmattan
+  datePublished: '2026'
+  inLanguage: fr
+  numberOfPages: ''
+  bookFormat: Broché
+  genre:
+  - biographie
+  isbn: ''
+  gallica: ''
+  source: ''
+  status: valid
+  description: 'Ouvrage de Didier Thibaut de Ménonville, membre de SAR France. https://www.editions-harmattan.fr/catalogue/livre/rochambeau-et-la-revolution-americaine/82606'
 - author: TREESE Lorett
   name: Valley Forge
   publisher: Keystone
