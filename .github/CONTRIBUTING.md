@@ -48,7 +48,7 @@ Si vous n'avez pas de compte GitHub, demandez au webmaster de vous en créer un.
 ## Accéder au projet
 
 L'adresse du projet est :
-**[https://github.com/gautric/preprod.sarfrance.org](https://github.com/gautric/preprod.sarfrance.org)**
+**[https://github.com/SARFrance-org/sarfrance.org](https://github.com/SARFrance-org/sarfrance.org)**
 
 Depuis cette page, vous voyez tous les dossiers et fichiers du site.
 
@@ -278,7 +278,7 @@ L'ajout d'un événement à l'agenda est **automatisé** : vous remplissez un fo
 
 **Étape 1 — Ouvrir le formulaire**
 
-1. Allez sur le projet : [https://github.com/gautric/preprod.sarfrance.org](https://github.com/gautric/preprod.sarfrance.org)
+1. Allez sur le projet : [https://github.com/SARFrance-org/sarfrance.org](https://github.com/SARFrance-org/sarfrance.org)
 2. Cliquez sur l'onglet **Issues**
 3. Cliquez sur **New issue**
 4. Choisissez **📅 Ajout d'un événement à l'agenda**
@@ -360,7 +360,7 @@ Cliquez sur **Submit new issue**. Le webmaster traitera la demande et ajoutera l
 Le diaporama de la page d'accueil est géré par le fichier `data/carousel.yaml`.
 
 1. Accédez directement au fichier :
-   [https://github.com/gautric/preprod.sarfrance.org/blob/main/data/carousel.yaml](https://github.com/gautric/preprod.sarfrance.org/blob/main/data/carousel.yaml)
+   [https://github.com/SARFrance-org/sarfrance.org/blob/main/data/carousel.yaml](https://github.com/SARFrance-org/sarfrance.org/blob/main/data/carousel.yaml)
 2. Cliquez sur le **crayon** ✏️ pour modifier
 
 Chaque image est décrite par un bloc :

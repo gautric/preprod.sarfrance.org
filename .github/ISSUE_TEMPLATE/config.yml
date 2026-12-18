@@ -6,7 +6,7 @@ blank_issues_enabled: false
 
 contact_links:
   - name: 📝 Ouvrir une Pull Request directement
-    url: https://github.com/gautric/preprod.sarfrance.org/compare
+    url: https://github.com/SARFrance-org/sarfrance.org/compare
     about: Si vous êtes à l'aise avec Git, proposez directement vos modifications via une Pull Request.
   - name: ✉️ Contacter la Société
     url: https://www.sarfrance.org/contact/

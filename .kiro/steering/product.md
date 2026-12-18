@@ -23,4 +23,4 @@ SAR France (Société en France des Fils de la Révolution Américaine) is the F
 
 ## Domain
 - Production: `www.sarfrance.org` (served via GitHub Pages, CNAME in repo root)
-- GitHub repo: `https://github.com/gautric/preprod.sarfrance.org`
+- GitHub repo: `https://github.com/SARFrance-org/sarfrance.org`

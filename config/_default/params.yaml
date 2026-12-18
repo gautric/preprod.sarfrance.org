@@ -5,7 +5,7 @@ currentAgendaYear: 2026
 # nombre de jours est signalé comme nouveau.
 newEventDays: 15
 brand: "SAR France"
-githubRepo: "https://github.com/gautric/preprod.sarfrance.org"
+githubRepo: "https://github.com/SARFrance-org/sarfrance.org"
 contactApiUrl: "https://api.contact.sarfrance.org/contact"
 # Cloudflare Turnstile public site key for the contact form anti-spam widget.
 # Replace the test key below with the real site key from the Cloudflare dashboard.
