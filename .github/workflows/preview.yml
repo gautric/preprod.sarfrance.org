@@ -55,6 +55,11 @@ jobs:
             --minify \
             --baseURL "https://preprod.sarfrance.org/" 2>&1 | tee build-output.txt
 
+      - name: Vérifier la confidentialité du formulaire de contact (FR et EN)
+        run: |
+          npm install --prefix "$RUNNER_TEMP/contact-test" --ignore-scripts --no-audit --no-fund playwright-core@1.63.0
+          NODE_PATH="$RUNNER_TEMP/contact-test/node_modules" node scripts/test_contact.cjs public
+
       - name: Résumé du build
         if: always()
         run: |
