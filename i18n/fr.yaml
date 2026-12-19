@@ -248,6 +248,23 @@
   translation: "Ajouter à iCloud"
 - id: cal_close
   translation: "Fermer"
+# Partage d'un événement sur les réseaux sociaux (carte d'agenda)
+- id: share_event
+  translation: "Partager"
+- id: share_event_title
+  translation: "Partager cet événement sur les réseaux sociaux"
+- id: share_event_panel
+  translation: "Choisir un réseau social"
+- id: share_linkedin
+  translation: "LinkedIn"
+- id: share_x
+  translation: "X (Twitter)"
+- id: share_facebook
+  translation: "Facebook"
+- id: event_see_agenda
+  translation: "Voir dans l'agenda"
+- id: event_more_info
+  translation: "En savoir plus"
 
 # Agenda types
 - id: agenda_type_conférence

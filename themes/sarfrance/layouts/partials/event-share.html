@@ -1,0 +1,50 @@
+{{- /*
+    event-share.html — Bloc « Partager » d'une carte d'agenda : un bouton et un
+    panneau offrant le partage de l'événement sur les réseaux sociaux, dans
+    l'ordre : (1) LinkedIn, (2) X (Twitter), (3) Facebook.
+    Le bloc reprend les classes du bloc « Ajouter au calendrier »
+    (.agenda-cal, .agenda-cal-btn, .agenda-cal-panel, .agenda-cal-link,
+    .agenda-cal-close) avec le modificateur .agenda-cal--share : le module
+    `pages/add-to-calendar.js` l'ouvre et le ferme donc à l'identique (clic,
+    clavier, survol, Échap, clic extérieur, un seul panneau ouvert à la fois),
+    et le style du panneau est commun.
+    Les URL de partage sont construites AU BUILD avec `querify` (titres et lieux
+    accentués encodés) et restent valides sans JavaScript :
+      - LinkedIn : https://www.linkedin.com/sharing/share-offsite/?url=…
+        (LinkedIn n'accepte plus que l'URL ; titre et visuel viennent des
+        balises Open Graph de la page agenda) ;
+      - X : https://twitter.com/intent/tweet?text=…&url=…
+      - Facebook : https://www.facebook.com/sharer/sharer.php?u=…
+        (seul le lien est accepté ; l'aperçu vient des balises Open Graph).
+    L'URL partagée est la page de partage de l'événement
+    (/activites/evenements/<slug>/, content/fr/activites/evenements/_content.gotmpl),
+    dont les balises Open Graph fournissent l'aperçu propre à l'événement ; à
+    défaut (page introuvable), l'ancre de l'événement sur la page agenda.
+    Logos officiels des réseaux : partial icon-social.html (le même que le pied
+    de page), teintés aux couleurs de marque par agenda.css.
+    Appel (depuis layouts/activites/agenda.html) :
+      {{ partial "event-share.html" (dict "event" . "ctx" $ "id" $eventId) }}
+*/ -}}
+{{- $ev := .event -}}
+{{- $ctx := .ctx -}}
+{{- $id := .id -}}
+{{- $d := partial "event-dates.html" (dict "date" $ev.date) -}}
+{{- /* Même slug que event-calendar.html : identifiant de panneau sans « : ». */ -}}
+{{- $slug := printf "%s-%s" $d.uidDate ($ev.title | urlize | replaceRE "[^a-z0-9._-]+" "-" | replaceRE "^-+|-+$" "") -}}
+{{- $absUrl := printf "%s#%s" $ctx.Permalink $id -}}
+{{- with site.GetPage (printf "/activites/evenements/%s" $slug) -}}{{- $absUrl = .Permalink -}}{{- end -}}
+{{- $textParts := slice $ev.title (partial "format-date.html" (dict "date" $ev.date "ctx" $ctx)) -}}
+{{- with $ev.location -}}{{- $textParts = $textParts | append . -}}{{- end -}}
+{{- $text := delimit $textParts " – " -}}
+{{- $linkedinUrl := printf "https://www.linkedin.com/sharing/share-offsite/?%s" (querify "url" $absUrl) -}}
+{{- $xUrl := printf "https://twitter.com/intent/tweet?%s" (querify "text" $text "url" $absUrl) -}}
+{{- $facebookUrl := printf "https://www.facebook.com/sharer/sharer.php?%s" (querify "u" $absUrl) -}}
+<div class="agenda-cal agenda-cal--share">
+    <button type="button" class="agenda-cal-btn agenda-share-btn" aria-expanded="false" aria-controls="share-{{ $slug }}" title="{{ i18n "share_event_title" }}"><span aria-hidden="true">📣</span> {{ i18n "share_event" }}</button>
+    <div class="agenda-cal-panel hidden" id="share-{{ $slug }}" role="group" aria-label="{{ i18n "share_event_panel" }}">
+        <a class="agenda-cal-link agenda-cal-link--linkedin" href="{{ $linkedinUrl }}" target="_blank" rel="noopener">{{ partial "icon-social.html" "linkedin" }}{{ i18n "share_linkedin" }}</a>
+        <a class="agenda-cal-link agenda-cal-link--x" href="{{ $xUrl }}" target="_blank" rel="noopener">{{ partial "icon-social.html" "x" }}{{ i18n "share_x" }}</a>
+        <a class="agenda-cal-link agenda-cal-link--facebook" href="{{ $facebookUrl }}" target="_blank" rel="noopener">{{ partial "icon-social.html" "facebook" }}{{ i18n "share_facebook" }}</a>
+        <button type="button" class="agenda-cal-close" aria-label="{{ i18n "cal_close" }}"><span aria-hidden="true">✕</span></button>
+    </div>
+</div>

@@ -87,6 +87,8 @@
                                 {{- $d := partial "event-dates.html" (dict "date" .date) -}}
                                 {{- if ge $d.endDay $today -}}
                                 {{ partial "event-calendar.html" (dict "event" . "ctx" $ "id" $eventId) }}
+                                {{- /* « Partager » (LinkedIn, X) : mêmes conditions que le calendrier, événements à venir ou en cours seulement. */ -}}
+                                {{ partial "event-share.html" (dict "event" . "ctx" $ "id" $eventId) }}
                                 {{- end -}}
                                 {{- end -}}
                                 {{- /* Lien 📷 : ?event= met en évidence toutes les photos de l'événement (phototheque.js),
