@@ -4,6 +4,10 @@
    partials/event-calendar.html : ce module ouvre et ferme le panneau et copie
    l'URL absolue du .ics dans le presse-papiers. Aucune logique de date ici —
    elle vit dans event-dates.html.
+   Le bloc « Partager » (partials/event-share.html) réutilise les mêmes
+   classes (.agenda-cal, .agenda-cal-btn, .agenda-cal-panel) : il est donc
+   piloté ici à l'identique, sans code dédié. Le double-clic sur la carte
+   ouvre le premier bloc de la carte, c'est-à-dire le calendrier.
 
    Ouverture du panneau :
      - bouton .agenda-cal-btn (clic, Entrée, Espace — comportement natif) ;

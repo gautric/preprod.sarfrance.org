@@ -1,0 +1,35 @@
+{{- /*
+    Adaptateur de contenu — une page de partage par événement À VENIR de
+    data/agenda.yaml, publiée sous /activites/evenements/<AAAAMMJJ>-<titre>/
+    (et /en/activites/evenements/… : la page est assignée à toutes les langues).
+    Ces pages servent de cible aux liens « Partager » (LinkedIn, X) des cartes
+    d'agenda : leurs balises Open Graph donnent à chaque événement son propre
+    aperçu. Elles ne sont pas destinées aux moteurs de recherche :
+      - `noindex` (meta robots, partials/head-meta.html) ;
+      - `build.list: never` : absentes de toute collection de pages, donc du
+        sitemap, des flux RSS et des listes ; site.GetPage les trouve toujours.
+        `build.render: always` doit être explicite : sans lui, une page
+        d'adaptateur en `list: never` n'est pas rendue.
+    Seuls les événements dont le jour de fin (endDay, event-dates.html) est
+    aujourd'hui ou plus tard reçoivent une page — même règle que les boutons
+    « Ajouter au calendrier » et « Partager ». La reconstruction quotidienne
+    (deploy.yml) retire les pages des événements passés.
+    Le slug reprend l'expression de partials/event-share.html, qui retrouve la
+    page par ce chemin. Rendu : layouts/activites/evenement.html.
+*/ -}}
+{{- $today := now.Format "2006-01-02" -}}
+{{- $sites := dict "matrix" (dict "languages" "**") -}}
+{{- range hugo.Data.agenda.events -}}
+    {{- $d := partial "event-dates.html" (dict "date" .date) -}}
+    {{- if ge $d.endDay $today -}}
+        {{- $slug := printf "%s-%s" $d.uidDate (.title | urlize | replaceRE "[^a-z0-9._-]+" "-" | replaceRE "^-+|-+$" "") -}}
+        {{- $.AddPage (dict
+            "path" $slug
+            "title" .title
+            "kind" "page"
+            "layout" "evenement"
+            "sites" $sites
+            "build" (dict "list" "never" "render" "always")
+            "params" (dict "event" . "noindex" true)) -}}
+    {{- end -}}
+{{- end -}}

@@ -93,6 +93,11 @@
 
     /* Photothèque — contour des photos de l'événement ouvert depuis l'agenda (lien 📷) */
     --photo-highlight: var(--primary);
+    /* Couleurs de marque des réseaux sociaux (logos du panneau « Partager » de
+       l'agenda). X n'a pas de couleur : son logo suit le texte, donc le mode sombre. */
+    --brand-linkedin: #0a66c2;
+    --brand-facebook: #0866ff;
+    --brand-x: var(--text-dark);
 
     /* --------------------------------------------------------
        Tag & type palette — named colors shared across

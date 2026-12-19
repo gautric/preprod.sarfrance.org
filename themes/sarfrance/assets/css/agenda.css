@@ -67,12 +67,20 @@
    largeur que pour laisser son panneau s'étaler (via flex-wrap sur .agenda-card-meta). */
 .agenda-cal { display: contents; }
 
-/* Déclencheur au gabarit des éléments inline voisins (📍 / 📷) : même police,
-   même interligne, pas de pleine largeur ni de pastille arrondie encombrante. */
+/* Déclencheurs en ONGLETS : « Ajouter au calendrier » et « Partager » restent
+   côte à côte sur la ligne de méta, à la police des éléments voisins (📍 / 📷).
+   Les panneaux portent `order: 1` : ils passent après tous les éléments de la
+   ligne et s'étalent dessous, de sorte que l'ouverture d'un panneau ne sépare
+   jamais les deux onglets. L'onglet ouvert se raccorde au panneau : il descend
+   de la hauteur de l'espacement de ligne (gap 10px de .agenda-card-meta) plus
+   la bordure, et sa bordure basse, couleur du fond, masque celle du panneau. */
 .agenda-cal-btn {
-    display: inline;
-    padding: 0;
-    border: 0;
+    position: relative;
+    padding: 2px 10px;
+    /* Bordure transparente au repos (pas de décalage à l'ouverture) :
+       le contour n'apparaît que sur l'onglet ouvert. */
+    border: 1px solid transparent;
+    border-radius: 6px 6px 0 0;
     background: none;
     color: var(--accent);
     font-family: inherit;
@@ -84,16 +92,23 @@
 }
 
 .agenda-cal-btn:hover,
-.agenda-cal-btn:focus-visible,
-.agenda-cal-btn[aria-expanded="true"] { text-decoration: underline; }
+.agenda-cal-btn:focus-visible { text-decoration: underline; }
+.agenda-cal-btn[aria-expanded="true"] {
+    z-index: 1;
+    margin-bottom: -11px;
+    padding-bottom: 13px;
+    border-color: var(--gray-border-light);
+    border-bottom-color: var(--bg-surface);
+    background-color: var(--bg-surface);
+}
 
 .agenda-cal-panel {
+    order: 1;
     flex: 1 1 100%;
     display: flex;
     flex-wrap: wrap;
     align-items: center;
     gap: 8px 14px;
-    margin-top: 2px;
     padding: 10px 12px;
     border: 1px solid var(--gray-border-light);
     border-radius: 6px;
@@ -126,7 +141,22 @@
 .agenda-cal-link--google::before  { content: "📆 "; }
 .agenda-cal-link--outlook::before { content: "📧 "; }
 .agenda-cal-link--icloud::before  { content: "☁️ "; }
+/* Bloc « Partager » (partials/event-share.html) : même bouton et même panneau
+   que le calendrier (.agenda-cal--share). Les entrées portent le logo officiel
+   du réseau (partial icon-social.html, SVG en currentColor) à la place d'un
+   emoji, teinté à la couleur de marque (variables --brand-* de colors.css). */
+.agenda-cal--share .social-icon {
+    width: 1.1em;
+    height: 1.1em;
+    margin-right: 0.35em;
+    vertical-align: -0.2em;
+}
+.agenda-cal-link--linkedin .social-icon { color: var(--brand-linkedin); }
+.agenda-cal-link--x .social-icon        { color: var(--brand-x); }
+.agenda-cal-link--facebook .social-icon { color: var(--brand-facebook); }
 
+/* Page de partage d'un événement (layouts/activites/evenement.html) */
+.event-page-links { display: flex; flex-wrap: wrap; gap: 10px; margin: 16px 0 0; }
 /* Retour après copie (aria-live) — plein-largeur, discret */
 .agenda-cal-feedback { flex: 1 1 100%; font-size: 0.75rem; color: var(--text-muted); }
 
@@ -155,6 +185,9 @@
     .agenda-nav { gap: 5px; }
     /* Écrans étroits : les quatre entrées s'empilent plutôt que de déborder,
        et la croix revient en haut à droite du panneau. */
+    /* Le lieu occupe sa propre ligne : les deux onglets démarrent ensemble
+       sur la ligne suivante au lieu d'être séparés par un retour à la ligne. */
+    .agenda-card-location { flex: 1 1 100%; white-space: normal; }
     .agenda-cal-panel { gap: 10px; }
     .agenda-cal-link,
     .agenda-cal-copy { flex: 1 1 100%; white-space: normal; text-align: left; }
