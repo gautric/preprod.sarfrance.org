@@ -18,7 +18,7 @@
 - JavaScript files are organised in three tiers under `themes/sarfrance/assets/js/`:
   - `core.js` — single bundle of cross-cutting helpers on the global `SAR` namespace, loaded first and globally: `SAR.onReady` / `SAR.selectAll` (DOM), `SAR.isEnglish` / `SAR.lang` / `SAR.homeUrl` (language), `SAR.fetchJSON` (network), `SAR.activate` (single-active-button), `SAR.map` (OSM tile config + `SAR.map.create`) and the global `initPageCardMaps`. The Leaflet helpers stay inert until Leaflet's `L` global is present, so the bundle is safe on every page
   - `shared/` — reusable cross-page modules: `filter-engine.js` (`FilterEngine`) and `timeline-page.js` (`SAR.initTimelinePage` — mutualises maps + FilterEngine setup for agenda/chronologie/lieux-de-memoire)
-  - `pages/` — one module per page/feature: `main.js`, `carousel.js`, `agenda.js`, `chronologie.js`, `lieux-de-memoire.js`, `notices.js`, `bibliotheque.js`, `phototheque.js`, `contact.js`
+  - `pages/` — one module per page/feature: `main.js`, `carousel.js`, `agenda.js`, `chronologie.js`, `lieux-de-memoire.js`, `notices.js`, `bibliotheque.js`, `phototheque.js`, `contact.js`, `evenement.js`
 - Third-party CDN scripts loaded per-page (not bundled): Leaflet 1.9.4 (agenda, chronologie, contact, lieux-de-memoire), Moment.js 2.30 (agenda), Isotope 3 + Mustache 4 (bibliotheque)
 - No npm dependencies in production
 

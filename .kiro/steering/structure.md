@@ -47,7 +47,7 @@
 │   │   ├── _default/          # baseof.html, list.html, single.html
 │   │   ├── partials/          # header.html, footer.html, head-meta.html, head-favicons.html, head-css.html, head-fonts.html, head-jsonld.html, site-scripts.html, page-contribute.html, page-header.html, lang-prefix.html, book.html, format-date.html, icon-wikipedia.html, asset.html, event-is-new.html, event-new-badge.html
 │   │   ├── shortcodes/        # param.html, address.html, books.html, contact.html
-│   │   ├── activites/         # agenda.html, agenda.ics.ics, notices.html, bibliotheque.html, bibliotheque.json.json, phototheque.html
+│   │   ├── activites/         # agenda.html, agenda.ics.ics, evenement.html, notices.html, bibliotheque.html, bibliotheque.json.json, phototheque.html
 │   │   ├── histoire/          # chronologie.html, notices.html, lieux-de-memoire.html
 │   │   ├── contact/           # contact.html
 │   │   ├── index.html         # Homepage template
@@ -58,7 +58,7 @@
 │   ├── assets/js/             # Vanilla JS, organised in tiers (Hugo asset pipeline):
 │   │   ├── core.js            #   single bundle of global SAR helpers (DOM, lang, net, dom, leaflet)
 │   │   ├── shared/            #   filter-engine.js, timeline-page.js (reusable cross-page modules)
-│   │   └── pages/             #   main.js, carousel.js, agenda.js, chronologie.js, lieux-de-memoire.js, notices.js, bibliotheque.js, phototheque.js, contact.js
+│   │   └── pages/             #   main.js, carousel.js, agenda.js, chronologie.js, lieux-de-memoire.js, notices.js, bibliotheque.js, phototheque.js, contact.js, evenement.js
 │   └── static/                # Theme-only static files (currently empty — content images live in root static/)
 ├── static/                    # Static assets copied as-is (site images, icons, favicons)
 │   ├── images/carousel/       # Carousel photos (homepage)
