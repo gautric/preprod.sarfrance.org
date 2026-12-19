@@ -22,6 +22,16 @@
                 <p><a href="mailto:{{ .Site.Params.contact.email }}">{{ .Site.Params.contact.email }}</a></p>
                 <p>{{ .Site.Params.contact.phone }}</p>
             </div>
+            {{- with .Site.Params.social }}
+            <div class="footer-col">
+                <h3>{{ i18n "social_networks" }}</h3>
+                <ul class="footer-social">
+                    {{- range . }}
+                    <li><a href="{{ .url }}" target="_blank" rel="noopener" aria-label="{{ i18n "social_follow" (dict "Network" .name) }}">{{ partial "icon-social.html" .icon }}<span>{{ .name }}</span></a></li>
+                    {{- end }}
+                </ul>
+            </div>
+            {{- end }}
             <div class="footer-col">
                 <h3>{{ i18n "affiliations" }}</h3>
                 <ul>

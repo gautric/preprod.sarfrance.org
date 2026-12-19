@@ -137,6 +137,7 @@
 - `{{< contact >}}` or `{{< contact "phone" >}}` — inlines a contact value from `config/_default/params.yaml` `contact`
 - `{{< param "key" >}}` — inlines any site param value
 - `{{< address >}}` — renders the full address from `config/_default/params.yaml` `address`
+- `{{< social >}}` — renders the table of SAR France social networks (logo, name, link) from `config/_default/params.yaml` `social` (used on the Contact page); the same `social` list feeds the footer « Réseaux sociaux » column and the JSON-LD `sameAs`
 
 ## Agenda
 

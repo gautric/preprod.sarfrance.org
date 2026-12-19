@@ -34,6 +34,14 @@
   translation: "Permanences : mardi et jeudi, 09h30 – 18h00"
 - id: affiliations
   translation: "Affiliations"
+- id: social_networks
+  translation: "Réseaux sociaux"
+- id: social_follow
+  translation: "SAR France sur {{ .Network }}, nouvel onglet"
+- id: social_col_network
+  translation: "Réseau"
+- id: social_col_link
+  translation: "Lien"
 - id: prev_image
   translation: "Image précédente"
 - id: next_image

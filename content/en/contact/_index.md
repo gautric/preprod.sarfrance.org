@@ -10,6 +10,7 @@ lastUpdate: 2026-07-04
 
 - [Secretariat](#secretariat) – Address, office hours and contact details
 - [NSSAR Headquarters](#nssar-headquarters) – National Society SAR in Louisville
+- [Social Media](#social-media) – Follow SAR France on Facebook, Instagram and LinkedIn
 - [Contact Form](#contact-form) – Write to us online
 
 <div class="contact-top">
@@ -51,6 +52,11 @@ SAR France is affiliated with the National Society Sons of the American Revoluti
 
 </div>
 </div>
+
+## Social Media {#social-media}
+Follow SAR France news on social media:
+
+{{< social >}}
 
 ## Contact Form {#contact-form}
 

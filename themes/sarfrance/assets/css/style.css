@@ -831,8 +831,8 @@ a:hover {
 
 .footer-grid {
     display: grid;
-    grid-template-columns: repeat(4, 1fr);
-    gap: 40px;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 30px;
     padding-bottom: 40px;
     border-bottom: 1px solid var(--overlay-light);
 }
@@ -895,27 +895,17 @@ a:hover {
     color: var(--white);
 }
 
-.social-links {
-    display: flex;
-    gap: 15px;
-}
-
-.social-links a {
-    display: flex;
+/* Colonne « Réseaux sociaux » du pied de page : icône + nom du réseau */
+.footer-social a {
+    display: inline-flex;
     align-items: center;
-    justify-content: center;
-    width: 40px;
-    height: 40px;
-    background-color: var(--overlay-light);
-    color: var(--white);
-    border-radius: 50%;
-    font-size: 0.85rem;
-    font-weight: 600;
-    transition: all 0.3s ease;
+    gap: 8px;
 }
 
-.social-links a:hover {
-    background-color: var(--primary);
+.footer-social .social-icon {
+    width: 16px;
+    height: 16px;
+    flex-shrink: 0;
 }
 
 /* Folio: JansonText Roman 7pt */

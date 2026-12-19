@@ -24,6 +24,9 @@
   },
   "sameAs": [
     "https://www.sar.org"
+    {{- range .Site.Params.social }},
+    "{{ .url }}"
+    {{- end }}
   ]
 }
 </script>
