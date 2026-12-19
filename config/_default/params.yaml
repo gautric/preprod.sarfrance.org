@@ -27,3 +27,20 @@ fees:
   premiere_inscription: 130
   reduction_pct: 50
   avantage_fiscal_pct: 66
+# Réseaux sociaux de SAR France : colonne « Réseaux sociaux » du pied de page
+# (partial footer.html), tableau de la page Contact (shortcode social.html) et
+# propriété `sameAs` du JSON-LD Organization (partial head-jsonld.html).
+# `icon` désigne l'icône SVG définie dans le partial icon-social.html.
+social:
+  - name: "Facebook"
+    icon: "facebook"
+    url: "https://www.facebook.com/SARenFrance/"
+  - name: "Instagram"
+    icon: "instagram"
+    url: "https://www.instagram.com/sarenfrance"
+  - name: "LinkedIn"
+    icon: "linkedin"
+    url: "https://www.linkedin.com/company/sar-france-societe-en-france-des-fils-de-la-revolution-americaine/"
+  - name: "X (Twitter)"
+    icon: "x"
+    url: "https://x.com/SARenFrance"

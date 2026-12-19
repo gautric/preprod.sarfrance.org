@@ -34,6 +34,10 @@
   translation: "Office hours: Tuesday and Thursday, 9:30 AM – 6:00 PM"
 - id: affiliations
   translation: "Affiliations"
+- id: social_networks
+  translation: "Social networks"
+- id: social_follow
+  translation: "SAR France on {{ .Network }}, new tab"
 - id: prev_image
   translation: "Previous image"
 - id: next_image
