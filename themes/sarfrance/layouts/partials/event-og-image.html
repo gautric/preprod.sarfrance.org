@@ -1,0 +1,79 @@
+{{- /*
+    event-og-image.html — Image de partage (og:image, twitter:image) d'une page
+    d'événement /activites/evenements/… : carte OpenStreetMap 1200×630 centrée
+    sur le lieu de l'événement, repère au centre, logo de SAR France en haut à
+    gauche et mention « © OpenStreetMap » en bas à droite. Composée AU BUILD
+    avec les filtres d'image de Hugo, sans service tiers ni JavaScript.
+    Tuiles : tile.openstreetmap.org (même serveur que les mini-cartes,
+    SAR.map dans core.js), téléchargées par resources.GetRemote avec un
+    User-Agent identifiant le site, comme l'exige la politique d'usage d'OSM,
+    puis mises en cache par Hugo (HUGO_CACHEDIR en CI). Une page n'en demande
+    qu'une vingtaine au plus, pour les seuls événements à venir.
+    Fond : static/images/icons/og-image.png (déjà 1200×630), entièrement
+    recouvert par les tuiles. Logo : static/images/icons/sar-logo-nav.png.
+    Ces fichiers de static/ sont lus par os.ReadFile puis transformés en
+    ressources (resources.FromString) pour passer par le traitement d'image.
+    Repère : icône de marqueur Leaflet 1.9.4 (même version que leaflet-js.html).
+    Renvoie la ressource image, ou "" si l'événement n'a pas de coordonnées
+    (lat/lon absents ou à 0) ou si un téléchargement échoue (avertissement) ;
+    head-meta.html garde alors l'image par défaut du site.
+    Appel :
+      {{ $img := partialCached "event-og-image.html" $ev $ev.date $ev.title }}
+*/ -}}
+{{- $ev := . -}}
+{{- $result := "" -}}
+{{- $lat := float ($ev.lat | default 0) -}}
+{{- $lon := float ($ev.lon | default 0) -}}
+{{- if or (ne $lat 0.0) (ne $lon 0.0) -}}
+    {{- $W := 1200 -}}{{- $H := 630 -}}{{- $T := 256 -}}
+    {{- $zoom := 14 -}}
+    {{- $n := math.Pow 2 $zoom -}}
+    {{- /* Projection Web Mercator : position du lieu en pixels du monde au zoom choisi. */ -}}
+    {{- $phi := math.ToRadians $lat -}}
+    {{- $px := mul (div (add $lon 180.0) 360.0) $n $T -}}
+    {{- $py := mul (div (sub 1.0 (div (math.Log (add (math.Tan $phi) (div 1.0 (math.Cos $phi)))) math.Pi)) 2.0) $n $T -}}
+    {{- $left := int (math.Round (sub $px (div $W 2.0))) -}}
+    {{- $top := int (math.Round (sub $py (div $H 2.0))) -}}
+    {{- $tx0 := int (math.Floor (div (float $left) $T)) -}}
+    {{- $tx1 := int (math.Floor (div (float (add $left $W -1)) $T)) -}}
+    {{- $ty0 := int (math.Floor (div (float $top) $T)) -}}
+    {{- $ty1 := int (math.Floor (div (float (add $top $H -1)) $T)) -}}
+    {{- $opts := dict "headers" (dict "User-Agent" "SARFranceSiteBuild/1.0 (+https://www.sarfrance.org/)" "Referer" "https://www.sarfrance.org/") -}}
+    {{- $filters := slice -}}
+    {{- $ok := true -}}
+    {{- range $ty := seq $ty0 $ty1 -}}
+        {{- range $tx := seq $tx0 $tx1 -}}
+            {{- $url := printf "https://tile.openstreetmap.org/%d/%d/%d.png" $zoom $tx $ty -}}
+            {{- with try (resources.GetRemote $url $opts) -}}
+                {{- with .Err -}}
+                    {{- $ok = false -}}
+                    {{- warnf "event-og-image : tuile %s indisponible (%s)" $url . -}}
+                {{- else with .Value -}}
+                    {{- $filters = $filters | append (images.Overlay . (sub (mul $tx $T) $left) (sub (mul $ty $T) $top)) -}}
+                {{- else -}}
+                    {{- $ok = false -}}
+                    {{- warnf "event-og-image : tuile %s indisponible" $url -}}
+                {{- end -}}
+            {{- end -}}
+        {{- end -}}
+    {{- end -}}
+    {{- $marker := "" -}}
+    {{- $markerUrl := "https://unpkg.com/leaflet@1.9.4/dist/images/marker-icon-2x.png" -}}
+    {{- with try (resources.GetRemote $markerUrl) -}}
+        {{- with .Value -}}{{- $marker = . -}}{{- else -}}{{- $ok = false -}}{{- warnf "event-og-image : repère %s indisponible" $markerUrl -}}{{- end -}}
+    {{- end -}}
+    {{- if $ok -}}
+        {{- /* Repère : pointe (bas, centre) sur le lieu. marker-icon-2x : 50×82. */ -}}
+        {{- $filters = $filters | append (images.Overlay $marker (sub (div $W 2) 25) (sub (div $H 2) 82)) -}}
+        {{- /* Logo sur un cartouche blanc (images.Padding), en haut à gauche. */ -}}
+        {{- $logo := resources.FromString "images/og/sar-logo.png" (os.ReadFile "static/images/icons/sar-logo-nav.png") -}}
+        {{- $logo = $logo.Resize "150x150" | images.Filter (images.Padding 12 "#ffffffe6") -}}
+        {{- $filters = $filters | append (images.Overlay $logo 28 28) -}}
+        {{- /* Attribution exigée par la licence ODbL des données OSM. */ -}}
+        {{- $filters = $filters | append (images.Text "© OpenStreetMap" (dict "color" "#333333" "size" 18 "x" (sub $W 170) "y" (sub $H 30))) -}}
+        {{- $base := resources.FromString "images/og/evenement.png" (os.ReadFile "static/images/icons/og-image.png") -}}
+        {{- $result = $base | images.Filter $filters -}}
+        {{- $result = $result.Process "jpg q85" -}}
+    {{- end -}}
+{{- end -}}
+{{- return $result -}}

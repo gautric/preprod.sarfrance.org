@@ -1,0 +1,48 @@
+{{- /*
+    Page de partage d'un événement à venir (générée par
+    content/fr/activites/evenements/_content.gotmpl). Cible des liens
+    « Partager » des cartes d'agenda : ses balises Open Graph (head-meta.html)
+    décrivent l'événement. Non indexée (noindex) et absente du sitemap.
+    Un visiteur arrivant depuis LinkedIn ou X est redirigé vers la carte de
+    l'événement sur la page agenda (pages/evenement.js, cible dans
+    data-redirect). La redirection est faite en JavaScript, et non par une
+    redirection HTTP ou <meta http-equiv="refresh"> : les robots de LinkedIn et
+    de X n'exécutent pas le JavaScript, ils lisent donc les balises Open Graph
+    de CETTE page. Sans JavaScript, le lien « Voir dans l'agenda » reste offert.
+*/ -}}
+{{ define "head" }}
+{{ partial "css.html" "css/agenda.css" }}
+{{ end }}
+{{ define "main" }}
+{{- $ev := .Params.event -}}
+{{- $eventId := printf "%s-%s" $ev.date ($ev.title | urlize) -}}
+{{- $agenda := site.GetPage (printf "/activites/agenda-%s" (substr $ev.date 0 4)) -}}
+{{- $target := "" -}}
+{{- with $agenda -}}{{- $target = printf "%s#%s" .RelPermalink $eventId -}}{{- end -}}
+<article class="page-content event-page"{{ with $target }} data-redirect="{{ . }}"{{ end }}>
+    {{ partial "page-header.html" (dict "ctx" . "title" $ev.title "desc" (partial "format-date.html" (dict "date" $ev.date "ctx" .))) }}
+    <div class="container">
+        <div class="page-card event-page-card">
+            <div class="page-card-body">
+                <div class="page-card-header">
+                    <span class="page-card-date">{{ partial "format-date.html" (dict "date" $ev.date "ctx" .) }}</span>
+                    <span class="page-card-header-meta">
+                        <span class="agenda-type type-{{ $ev.type | urlize }}">{{ i18n (printf "agenda_type_%s" $ev.type) }}</span>
+                    </span>
+                </div>
+                {{ with $ev.description }}<p class="page-card-desc">{{ . }}</p>{{ end }}
+                <div class="agenda-card-meta">
+                    {{ with $ev.location }}<span class="agenda-card-location"><span aria-hidden="true">📍</span> {{ . }}</span>{{ end }}
+                </div>
+                <p class="event-page-links">
+                    {{ with $target }}<a class="btn btn-secondary" href="{{ . }}">{{ i18n "event_see_agenda" }}</a>{{ end }}
+                    {{ with $ev.link }}<a class="btn btn-secondary" href="{{ . }}" target="_blank" rel="noopener">{{ i18n "event_more_info" }}</a>{{ end }}
+                </p>
+            </div>
+        </div>
+    </div>
+</article>
+{{ end }}
+{{ define "scripts" }}
+{{ partial "js.html" "js/pages/evenement.js" }}
+{{ end }}

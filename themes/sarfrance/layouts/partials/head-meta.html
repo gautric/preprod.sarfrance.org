@@ -1,9 +1,17 @@
 {{- $desc := .Description | default .Site.Params.description -}}
+{{- /* Page de partage d'un événement (activites/evenements/…) : description
+       « date – lieu. description » pour l'aperçu LinkedIn / X. */ -}}
+{{- with .Params.event -}}{{- $desc = partial "event-summary.html" (dict "event" . "ctx" $) -}}{{- end -}}
 {{- $pageTitle := .Params.seoTitle | default .Title -}}
 {{- $brand := .Site.Params.brand | default "SAR France" -}}
 {{- $title := cond .IsHome .Site.Title (printf "%s | %s" $pageTitle $brand) -}}
 {{- $ogTitle := cond .IsHome .Site.Title .Title -}}
 {{- $ogImage := .Params.image | default (printf "%simages/icons/og-image.png" .Site.BaseURL) -}}
+{{- /* Page de partage d'un événement : carte du lieu + logo (event-og-image.html),
+       image par défaut si l'événement n'a pas de coordonnées. */ -}}
+{{- with .Params.event -}}
+  {{- with partialCached "event-og-image.html" . .date .title -}}{{- $ogImage = .Permalink -}}{{- end -}}
+{{- end -}}
 {{- if not (or (hasPrefix $ogImage "http://") (hasPrefix $ogImage "https://")) -}}
   {{- $ogImage = printf "%s%s" .Site.BaseURL (strings.TrimPrefix "/" $ogImage) -}}
 {{- end -}}
@@ -15,6 +23,11 @@
 <link rel="canonical" href="{{ .Permalink }}">
 {{- if or (in .Site.BaseURL "preprod") (in .Site.BaseURL "localhost") }}
 <meta name="robots" content="noindex, nofollow">
+{{- else if .Params.noindex }}
+{{- /* Pages explorables mais non indexées (pages de partage d'événement) :
+       robots.txt ne doit PAS les bloquer, sinon LinkedInBot et Twitterbot
+       ne pourraient pas lire leurs balises Open Graph. */}}
+<meta name="robots" content="noindex, follow">
 {{- else }}
 <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
 {{- end }}

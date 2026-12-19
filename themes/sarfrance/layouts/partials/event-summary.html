@@ -1,0 +1,13 @@
+{{- /*
+    event-summary.html — Résumé texte d'un événement d'agenda pour les balises
+    de partage (description, og:description, twitter:description) de sa page
+    /activites/evenements/… : « date – lieu. description ».
+    Appel :
+      {{ $summary := partial "event-summary.html" (dict "event" $ev "ctx" .) }}
+*/ -}}
+{{- $ev := .event -}}
+{{- $parts := slice (partial "format-date.html" (dict "date" $ev.date "ctx" .ctx)) -}}
+{{- with $ev.location -}}{{- $parts = $parts | append . -}}{{- end -}}
+{{- $summary := delimit $parts " – " -}}
+{{- with $ev.description -}}{{- $summary = printf "%s. %s" $summary . -}}{{- end -}}
+{{- return $summary -}}
