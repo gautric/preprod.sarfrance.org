@@ -10,7 +10,7 @@ lastUpdate: 2026-07-04
 
 - [Secrétariat](#secretariat) – Adresse, permanences et coordonnées
 - [Siège NSSAR](#siege-nssar) – National Society SAR à Louisville
-- [Réseaux sociaux](#reseaux-sociaux) – Suivre SAR France sur Facebook, Instagram, LinkedIn et X
+- [Réseaux sociaux](#reseaux-sociaux) – Suivre SAR France sur Facebook, Instagram et LinkedIn
 - [Formulaire de contact](#formulaire-de-contact) – Nous écrire en ligne
 
 <div class="contact-top">

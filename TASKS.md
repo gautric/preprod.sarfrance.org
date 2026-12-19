@@ -51,3 +51,4 @@
 - [x] 48. Pied de page : ajout du compte X (Twitter) de SAR France (https://x.com/SARenFrance) dans la colonne « Réseaux sociaux », la rangée d'icônes et le `sameAs` du JSON-LD (FR/EN)
 - [x] 49. Contact > Nous contacter : ajout d'une rubrique « Réseaux sociaux » juste avant le formulaire, avec un tableau (logo, réseau, lien) généré depuis `params.social` par le nouveau shortcode `{{< social >}}`, et entrée correspondante dans le sommaire (FR/EN)
 - [x] 50. Pied de page : suppression de la rangée d'icônes des réseaux sociaux au-dessus du copyright (doublon de la colonne « Réseaux sociaux », conservée)
+- [x] 51. Réseaux sociaux : retrait du compte X (Twitter) de la liste des réseaux de SAR France (pied de page, page Contact, `sameAs` du JSON-LD) ; le logo X reste disponible dans `icon-social.html` (FR/EN)
