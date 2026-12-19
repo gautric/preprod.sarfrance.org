@@ -10,6 +10,7 @@ lastUpdate: 2026-07-04
 
 - [Secrétariat](#secretariat) – Adresse, permanences et coordonnées
 - [Siège NSSAR](#siege-nssar) – National Society SAR à Louisville
+- [Réseaux sociaux](#reseaux-sociaux) – Suivre SAR France sur Facebook, Instagram, LinkedIn et X
 - [Formulaire de contact](#formulaire-de-contact) – Nous écrire en ligne
 
 <div class="contact-top">
@@ -51,6 +52,11 @@ SAR France est affiliée à la National Society Sons of the American Revolution 
 
 </div>
 </div>
+
+## Réseaux sociaux {#reseaux-sociaux}
+Suivez l'actualité de SAR France sur les réseaux sociaux :
+
+{{< social >}}
 
 ## Formulaire de contact {#formulaire-de-contact}
 

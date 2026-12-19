@@ -1,0 +1,27 @@
+{{- /*
+    social.html — Tableau des réseaux sociaux de SAR France, généré depuis
+    `params.social` (config/_default/params.yaml) : une ligne par réseau avec
+    son logo (partial icon-social.html), son nom et le lien vers le compte.
+    L'adresse affichée est raccourcie (sans https:// ni www.) et peut passer
+    à la ligne après chaque « / » (<wbr>) sur petit écran.
+    Usage (page Contact) : {{< social >}}
+*/ -}}
+{{- with site.Params.social }}
+<table class="social-table">
+    <thead>
+        <tr>
+            <th scope="col">{{ i18n "social_col_network" }}</th>
+            <th scope="col">{{ i18n "social_col_link" }}</th>
+        </tr>
+    </thead>
+    <tbody>
+        {{- range . }}
+        {{- $label := .url | replaceRE "^https?://(www\\.)?" "" | strings.TrimSuffix "/" | htmlEscape }}
+        <tr>
+            <th scope="row"><span class="social-table-name">{{ partial "icon-social.html" .icon }}{{ .name }}</span></th>
+            <td><a href="{{ .url }}" target="_blank" rel="noopener" aria-label="{{ i18n "social_follow" (dict "Network" .name) }}">{{ replace $label "/" "/<wbr>" | safeHTML }}</a></td>
+        </tr>
+        {{- end }}
+    </tbody>
+</table>
+{{- end }}

@@ -49,4 +49,5 @@
 - [x] 46. Pied de page : ajout des icônes des réseaux sociaux de SAR France (Facebook, Instagram, LinkedIn), ouvertes dans un nouvel onglet — liste dans `params.social` (`config/_default/params.yaml`), logos SVG dans le partial `icon-social.html`, URL reprises dans le `sameAs` du JSON-LD Organization (FR/EN)
 - [x] 47. Pied de page : ajout d'une 5ᵉ colonne « Réseaux sociaux » (avant-dernière, avant Affiliations) listant Facebook, Instagram et LinkedIn avec icône et nom (FR/EN) ; grille du pied de page passée de 4 à 5 colonnes
 - [x] 48. Pied de page : ajout du compte X (Twitter) de SAR France (https://x.com/SARenFrance) dans la colonne « Réseaux sociaux », la rangée d'icônes et le `sameAs` du JSON-LD (FR/EN)
+- [x] 49. Contact > Nous contacter : ajout d'une rubrique « Réseaux sociaux » juste avant le formulaire, avec un tableau (logo, réseau, lien) généré depuis `params.social` par le nouveau shortcode `{{< social >}}`, et entrée correspondante dans le sommaire (FR/EN)
 - [x] 50. Pied de page : suppression de la rangée d'icônes des réseaux sociaux au-dessus du copyright (doublon de la colonne « Réseaux sociaux », conservée)
